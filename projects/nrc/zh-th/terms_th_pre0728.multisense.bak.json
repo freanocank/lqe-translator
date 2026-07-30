@@ -1,0 +1,155 @@
+[
+ {
+  "source": "伊贝儿",
+  "senses": [
+   {
+    "target": "มอสซิป",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "อีเบย์",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "翠顶夫人",
+  "senses": [
+   {
+    "target": "ไซเกลซ",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "มาดามสีมรกต",
+    "category": "Creature Individual",
+    "confirmed": false,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "里奥",
+  "senses": [
+   {
+    "target": "ไลเอล",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "ลีโอ",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "黄蜂后",
+  "senses": [
+   {
+    "target": "บัมเบล",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "นางพญาผึ้ง",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "帕帕斯卡",
+  "senses": [
+   {
+    "target": "เวิร์สกา พาพาสโก",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "พาสโก",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "呱呱",
+  "senses": [
+   {
+    "target": "บันนี่",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "ก๊าบก๊าบ",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "古路尼",
+  "senses": [
+   {
+    "target": "กูลูนี่",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "กูลูนี",
+    "category": "Creature Individual",
+    "confirmed": false,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "裘卡",
+  "senses": [
+   {
+    "target": "เฟลแวร์",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "เฟลวาร์ด",
+    "category": "Named NPC",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "克制",
+  "senses": [
+   {
+    "target": "ชนะทาง",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "ข่ม",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ }
+]
