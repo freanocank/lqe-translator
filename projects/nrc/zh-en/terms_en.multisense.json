@@ -1,0 +1,529 @@
+[
+ {
+  "source": "噜噜",
+  "senses": [
+   {
+    "target": "Hoolu",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Mr. Hoolu",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "翼龙",
+  "senses": [
+   {
+    "target": "Zephy",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Pteryl",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "伊兰",
+  "senses": [
+   {
+    "target": "Tempie",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Elan",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "机械精灵",
+  "senses": [
+   {
+    "target": "Ferrix",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Mechanical Jini",
+    "category": "Core Lore",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "松仔",
+  "senses": [
+   {
+    "target": "Cony",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Conie",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "伊贝儿",
+  "senses": [
+   {
+    "target": "Mossip",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Iberry",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "书卷守护",
+  "senses": [
+   {
+    "target": "Scrollard",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Libris",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "咔咔羽毛",
+  "senses": [
+   {
+    "target": "Kacoo",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Chirpy",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "翠顶夫人",
+  "senses": [
+   {
+    "target": "Cyglace",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Ms. Cyglace",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "黄蜂后",
+  "senses": [
+   {
+    "target": "Bumbelle",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Buzzette",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "毛毛",
+  "senses": [
+   {
+    "target": "Poppet",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Muffin",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "小帕尔",
+  "senses": [
+   {
+    "target": "Palyn",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Paly",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "龙息帕尔",
+  "senses": [
+   {
+    "target": "Parlygon",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Parolyn",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "吞噬",
+  "senses": [
+   {
+    "target": "Velmoth",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Devour",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "帕帕斯卡",
+  "senses": [
+   {
+    "target": "Papasco",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Pasko",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "呱呱",
+  "senses": [
+   {
+    "target": "Huahua",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Huahaha",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "格斗小六",
+  "senses": [
+   {
+    "target": "Hexivar",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Punchy",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "多多",
+  "senses": [
+   {
+    "target": "Dodoze",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Doopy",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "古啦多",
+  "senses": [
+   {
+    "target": "Gorado",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Dr. Gorado",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "古路尼",
+  "senses": [
+   {
+    "target": "Guluni\nGurreni",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Engineer Guluni",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "裘卡",
+  "senses": [
+   {
+    "target": "Felvair",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Professor Felvard",
+    "category": "Named NPC",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "龙卷风",
+  "senses": [
+   {
+    "target": "Maelstrom",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Tornado",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "背包",
+  "senses": [
+   {
+    "target": "Inventory",
+    "category": "Gameplay System",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Backpack",
+    "category": "Cosmetics system",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "花精灵",
+  "senses": [
+   {
+    "target": "Flora Jini",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Flora Spirit",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "不动如山",
+  "senses": [
+   {
+    "target": "Unshaken",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "The Immovable",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "克制",
+  "senses": [
+   {
+    "target": "has advantage over",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Advantage",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "双学科导师",
+  "senses": [
+   {
+    "target": "Jiniology & Alchemy Professor",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Professor of Jiniology and Alchemy",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "战斗学导师",
+  "senses": [
+   {
+    "target": "Combat Studies Professor",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Professor of Combat Studies",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "仪典学导师",
+  "senses": [
+   {
+    "target": "Ritual Studies Professor",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Professor of Ritual Studies",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "捕捉",
+  "senses": [
+   {
+    "target": "Capture",
+    "category": "Overworld Special Mechanics",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Catch",
+    "category": "Overworld Special Mechanics",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "骑乘",
+  "senses": [
+   {
+    "target": "Ride",
+    "category": "Overworld Exploration Abilities",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Mount",
+    "category": "Overworld Exploration Abilities",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ }
+]
