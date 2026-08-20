@@ -1,15 +1,66 @@
 [
  {
+  "source": "洛克王国",
+  "senses": [
+   {
+    "target": "อาณาจักรโรโค",
+    "category": "Administrative Region",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "Roco Kingdom",
+    "category": "Core Lore",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "嫉妒",
+  "senses": [
+   {
+    "target": "เอนวี่",
+    "category": "Named NPC",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "ริษยา",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "噜噜",
+  "senses": [
+   {
+    "target": "ฮูลู",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "มิสเตอร์ฮูลู",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
   "source": "翼龙",
   "senses": [
    {
-    "target": "เทอริล",
+    "target": "เซฟี",
     "category": "Creature Individual",
     "confirmed": true,
     "protected": false
    },
    {
-    "target": "เทโรซอร์",
+    "target": "เทอริล",
     "category": "Creature Species",
     "confirmed": true,
     "protected": false
@@ -34,6 +85,40 @@
   ]
  },
  {
+  "source": "机械精灵",
+  "senses": [
+   {
+    "target": "เฟอร์โร",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "จินนี่จักรกล",
+    "category": "Core Lore",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "松仔",
+  "senses": [
+   {
+    "target": "โคนี่ย์",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "โคนี่",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
   "source": "伊贝儿",
   "senses": [
    {
@@ -43,7 +128,7 @@
     "protected": false
    },
    {
-    "target": "อีเบย์",
+    "target": "ไอเบอร์รี",
     "category": "Creature Individual",
     "confirmed": true,
     "protected": false
@@ -77,7 +162,7 @@
     "protected": false
    },
    {
-    "target": "ขนนกกาก้า",
+    "target": "เชอร์พี",
     "category": "Creature Individual",
     "confirmed": true,
     "protected": false
@@ -94,7 +179,7 @@
     "protected": false
    },
    {
-    "target": "มาดามสีมรกต",
+    "target": "มาดามไซเกลซ",
     "category": "Creature Individual",
     "confirmed": true,
     "protected": false
@@ -128,7 +213,58 @@
     "protected": false
    },
    {
-    "target": "นางพญาผึ้ง",
+    "target": "บัซเซ็ตต์",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "毛毛",
+  "senses": [
+   {
+    "target": "ฟูฟู",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "มัฟฟิน",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "小帕尔",
+  "senses": [
+   {
+    "target": "พาลีน",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "พาลี",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "龙息帕尔",
+  "senses": [
+   {
+    "target": "พาร์ลิกอน",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "พาโร",
     "category": "Creature Individual",
     "confirmed": true,
     "protected": false
@@ -173,13 +309,13 @@
   "source": "呱呱",
   "senses": [
    {
-    "target": "บันนี่",
+    "target": "ฮวาฮวา",
     "category": "Creature Species",
     "confirmed": true,
     "protected": false
    },
    {
-    "target": "ก๊าบก๊าบ",
+    "target": "ฮวาฮาฮ่า",
     "category": "Creature Individual",
     "confirmed": true,
     "protected": false
@@ -190,13 +326,47 @@
   "source": "格斗小六",
   "senses": [
    {
-    "target": "เฮกซิวาร์",
+    "target": "พันชี่",
     "category": "Creature Species",
     "confirmed": true,
     "protected": false
    },
    {
     "target": "เจ้าหกนักสู้",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "多多",
+  "senses": [
+   {
+    "target": "โดโดส",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "ดูปี้",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "古啦多",
+  "senses": [
+   {
+    "target": "โกราโด",
+    "category": "Creature Species",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "ดร.โกราโด",
     "category": "Creature Individual",
     "confirmed": true,
     "protected": false
@@ -213,7 +383,7 @@
     "protected": false
    },
    {
-    "target": "กูลูนี",
+    "target": "วิศวกรกูลูนี่",
     "category": "Creature Individual",
     "confirmed": true,
     "protected": false
@@ -230,7 +400,7 @@
     "protected": false
    },
    {
-    "target": "เฟลวาร์ด",
+    "target": "ศาสตราจารย์เฟลวาร์ด",
     "category": "Named NPC",
     "confirmed": true,
     "protected": false
@@ -238,17 +408,68 @@
   ]
  },
  {
-  "source": "洛克王国",
+  "source": "龙卷风",
   "senses": [
    {
-    "target": "อาณาจักรโรโค",
-    "category": "Administrative Region",
+    "target": "เมลสตรอม",
+    "category": "Creature Individual",
     "confirmed": true,
     "protected": false
    },
    {
-    "target": "Roco Kingdom",
-    "category": "Core Lore",
+    "target": "ทอร์นาโด",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "背包",
+  "senses": [
+   {
+    "target": "กระเป๋า",
+    "category": "Gameplay System",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "กระเป๋าเสื้อผ้า",
+    "category": "Cosmetics system",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "花精灵",
+  "senses": [
+   {
+    "target": "จินนี่ดอกไม้",
+    "category": "Creature Individual",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "ภูตดอกไม้",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "不动如山",
+  "senses": [
+   {
+    "target": "แกร่งดั่งภูผา",
+    "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "มั่นคงดั่งขุนเขา",
+    "category": "Title",
     "confirmed": true,
     "protected": false
    }
@@ -266,6 +487,74 @@
    {
     "target": "ข่ม",
     "category": "Jini Combat System",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "双学科导师",
+  "senses": [
+   {
+    "target": "อาจารย์ญินวิทยาและการเล่นแร่แปรธาตุ",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "อาจารย์สอนญินวิทยาและการเล่นแร่แปรธาตุ",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "战斗学导师",
+  "senses": [
+   {
+    "target": "อาจารย์วิชาการต่อสู้",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "อาจารย์สอนวิชาการต่อสู้",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "仪典学导师",
+  "senses": [
+   {
+    "target": "อาจารย์วิชาพิธีการ",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "อาจารย์สอนวิชาพิธีการ",
+    "category": "Title",
+    "confirmed": true,
+    "protected": false
+   }
+  ]
+ },
+ {
+  "source": "骑乘",
+  "senses": [
+   {
+    "target": "ขี่",
+    "category": "Overworld Exploration Abilities",
+    "confirmed": true,
+    "protected": false
+   },
+   {
+    "target": "ขึ้นขี่",
+    "category": "Overworld Exploration Abilities",
     "confirmed": true,
     "protected": false
    }
