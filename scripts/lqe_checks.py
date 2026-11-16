@@ -85,6 +85,10 @@ _RE_CASE_EXEMPT = re.compile(r'^(Mc|Mac)[A-Z]|^[a-z]{1,2}[A-Z][a-z]+$')  # McDon
 _N9_PAIRS = [('(', ')'), ('[', ']')]
 # #3: 通用标签补充检查（{} 归 variables、#G..#E 归 color_tags，不重复）
 _TAG_PATTERNS = [('angle', re.compile(r'<[^<>]+>')), ('square', re.compile(r'\[[^\[\]]+\]'))]
+_XML_NAME = r'[A-Za-z_][\w.:-]*'
+_QUOTED_ATTRIBUTE = r'''(?:"[^"]*"|'[^']*')'''
+_ANGLE_TAG = re.compile(rf'<(?P<name>{_XML_NAME})(?P<attrs>(?:\s+{_XML_NAME}\s*=\s*{_QUOTED_ATTRIBUTE})*)\s*/?>')
+_TAG_ATTRIBUTE = re.compile(rf'(?P<name>{_XML_NAME})\s*=\s*(?P<value>{_QUOTED_ATTRIBUTE})')
 # #10: 省略号样式（文件内不混用；…… 计入 unicode 风格）
 _RE_ELLIPSIS_DOTS = re.compile(r'\.{3,}')
 
@@ -169,6 +173,38 @@ def _num_in_target(n: int, tgt: str, numerals: list) -> bool:
 def _count_mismatch(pat, src: str, tgt: str):
     sc, tc = len(pat.findall(src)), len(pat.findall(tgt))
     return (sc, tc) if sc != tc else None
+
+
+def _tag_ids(text: str):
+    """Count opening tags and their explicit IDs, and hide IDs from numeric checks."""
+    names, ids = Counter(), Counter()
+    parts = []
+    end = 0
+    for tag in _ANGLE_TAG.finditer(text):
+        name = tag["name"]
+        names[name] += 1
+        for attr in _TAG_ATTRIBUTE.finditer(text, *tag.span("attrs")):
+            if attr["name"] == "id":
+                ids[name, attr["value"][1:-1]] += 1
+                parts.extend((text[end:attr.start("value")], " "))
+                end = attr.end("value")
+    parts.append(text[end:])
+    return names, ids, "".join(parts)
+
+
+def _tag_id_difference(source_ids, target_ids, source_names, target_names, count_changed):
+    def describe(counts):
+        return ", ".join(
+            f"<{name} id={tag_id!r}>" + (f" ×{count}" if count > 1 else "")
+            for (name, tag_id), count in sorted(counts.items())
+            if not count_changed or source_names[name] == target_names[name]
+        )
+
+    missing = describe(source_ids - target_ids)
+    extra = describe(target_ids - source_ids)
+    if missing or extra:
+        return f"Angle-bracket tag IDs differ: missing {missing or 'none'}; extra {extra or 'none'}"
+    return None
 
 
 def _norm_nums(text: str):
@@ -444,9 +480,11 @@ def run_pre_check(state_path: Path, out_path: Path | None = None):
                     errs.append({"category": "Length", "severity": "Major",
                                  "comment": f"Target {tgt_len} chars > 1.5× source {src_len} (markup stripped)"})
 
-        # 屏蔽 hex 色值（#c15100/#292929），其数字段不参与数值/千分位检查
-        src_nohex = _RE_HEXCOLOR.sub(' ', src)
-        tgt_nohex = _RE_HEXCOLOR.sub(' ', tgt)
+        # 颜色值和显式标签 ID 不是正文数字。
+        src_tags, src_ids, src_numbers = _tag_ids(src)
+        tgt_tags, tgt_ids, tgt_numbers = _tag_ids(tgt)
+        src_nohex = _RE_HEXCOLOR.sub(' ', src_numbers)
+        tgt_nohex = _RE_HEXCOLOR.sub(' ', tgt_numbers)
 
         for m in (_RE_NUM.finditer(tgt_nohex) if on("locale_numbers") else ()):
             num = int(m.group(1))
@@ -635,6 +673,11 @@ def run_pre_check(state_path: Path, out_path: Path | None = None):
                 if mm:
                     errs.append({"category": "Markup", "severity": "Major",
                                  "comment": f"{name}-bracket tag count: source={mm[0]}, target={mm[1]}"})
+                if name == "angle":
+                    difference = _tag_id_difference(src_ids, tgt_ids, src_tags, tgt_tags, bool(mm))
+                    if difference:
+                        errs.append({"category": "Markup", "severity": "Major",
+                                     "comment": difference})
 
         # #10: 省略号样式与文件主流不一致（PM：一个项目只用一种，不混用）
         if on("ellipsis_mix") and seg["id"] in ellipsis_minority:
