@@ -240,6 +240,8 @@ python3 "$SCRIPTS/lqe_io.py" pre-check \
 
 Checks include untranslated or empty targets, variables, tags, line breaks, numbers, length, whitespace, punctuation, repeated words, case, source-target consistency, and project-specific rules. Standard mode also runs terminology and terminology-dependent proper-name checks. No-terminology mode skips those checks while keeping all non-terminology pre-checks for contextual review.
 
+Tag checks compare bracket counts and explicit quoted `id` attributes on angle-bracket tags, such as `<ph id="1"/>`. ID values do not participate in prose number checks.
+
 ### 4. Split and run check modules
 
 ```bash
