@@ -4001,7 +4001,11 @@ def load_reference_suggestions(
     manifest: dict | None,
     results: list[dict],
     review_policy: dict | None = None,
+    *,
+    pending_report_suggestions: dict[int, dict] | None = None,
 ) -> dict[int, str]:
+    if pending_report_suggestions is not None:
+        pending_report_suggestions.clear()
     artifact_path = Path(job) / ARTIFACT_NAME
     if not artifact_path.is_file():
         return {}
@@ -4048,7 +4052,7 @@ def load_reference_suggestions(
         review_plan = _build_review_packet_plan(Path(job), packet_plan, candidate)
         _require_persisted_review_packet_plan(Path(job), review_plan)
         review_packet = review_plan["root_packet"]
-    return validate_suggestion_artifact(
+    accepted = validate_suggestion_artifact(
         artifact,
         packet,
         segments,
@@ -4057,6 +4061,21 @@ def load_reference_suggestions(
         review_packet=review_packet,
         target_form_policy=target_form_policy,
     )
+    # Keep formal final acceptance unchanged. Only the report writer may request
+    # a separate projection of independently reviewed, uncertain candidates.
+    if (
+        pending_report_suggestions is not None
+        and get_review_policy(state)["mode"] == "full"
+        and review is not None
+    ):
+        from lqe_suggestion_review import validate_review_artifact
+        from lqe_report_suggestions import pending_report_candidates
+
+        validate_review_artifact(review, review_packet)
+        pending_report_suggestions.update(
+            pending_report_candidates(artifact, candidate, review)
+        )
+    return accepted
 
 
 def _suggestion_worker_work_exists(job: Path) -> bool:
