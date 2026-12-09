@@ -115,6 +115,7 @@ from lqe_result_contract import (
     validate_result_contract,
 )
 from lqe_suggestions import ARTIFACT_NAME, load_reference_suggestions
+from lqe_report_suggestions import select_report_suggestion
 from lqe_capabilities import (
     JOB_RUNTIME_CONTRACT_VERSION,
     normalize_profile,
@@ -4485,6 +4486,7 @@ def _build_xlsx(
     report_contract_results=None,
     reference_suggestions=None,
     review_targets=None,
+    pending_report_suggestions=None,
 ):
     validate_error_history_term_contract(
         history,
@@ -4492,6 +4494,7 @@ def _build_xlsx(
         label="report history",
     )
     reference_suggestions = reference_suggestions or {}
+    pending_report_suggestions = pending_report_suggestions or {}
     if scoring_policy is not None:
         scorecard_profile_id = scoring_policy["scorecard_profile"]
         threshold = scoring_policy["threshold"]
@@ -4720,34 +4723,10 @@ def _build_xlsx(
         return matches
 
     def _review_suggestion(seg, entry, errs, is_protected):
-        if is_protected:
-            return "", "已保护"
-        if (
-            not review_policy["minor_edits_allowed"]
-            and errs
-            and not any(
-            issue.get("severity") in {"Major", "Critical"}
-            for issue in errs
-            )
-        ):
-            return "", "未生成建议，需人工处理"
-        reference = reference_suggestions.get(seg["id"])
-        if reference is not None:
-            return reference, "建议待确认"
-        corrected = entry.get("corrected")
-        if corrected is not None:
-            unresolved = any(
-                issue.get("needs_confirmation") is True
-                or issue.get("edit") is None
-                for issue in errs
-            )
-            return (
-                corrected,
-                "部分修正，仍需确认" if unresolved else "可直接采用",
-            )
-        if errs:
-            return "", "未生成建议，需人工处理"
-        return "", ""
+        return select_report_suggestion(
+            seg, entry, errs, is_protected, review_policy,
+            reference_suggestions, pending_report_suggestions,
+        )
 
     review_headers = [
         "Segment ID",
@@ -5302,7 +5281,7 @@ def _build_xlsx(
         is_protected = dr["seg_id"] in all_protected_ids
         entry = dr["entry"]
         errs = [] if is_protected else entry.get("errors", [])
-        suggestion, suggestion_status = _review_suggestion(
+        suggestion, suggestion_status, suggestion_note = _review_suggestion(
             seg,
             entry,
             errs,
@@ -5345,7 +5324,7 @@ def _build_xlsx(
             suggestion_status,
             category,
             dr["severity"],
-            dr["comment"],
+            "\n".join(filter(None, [dr["comment"], suggestion_note])),
             "",
             "",
         ]
@@ -5498,7 +5477,7 @@ def _build_xlsx(
         is_protected = seg["id"] in all_protected_ids
         entry = _review_entry(seg)
         errs = [] if is_protected else entry.get("errors", [])
-        suggestion, suggestion_status = _review_suggestion(
+        suggestion, suggestion_status, suggestion_note = _review_suggestion(
             seg,
             entry,
             errs,
@@ -5530,7 +5509,7 @@ def _build_xlsx(
             suggestion_status,
             _review_summary(errs, "category"),
             _review_summary(errs, "severity"),
-            _problem_summary(errs),
+            "\n".join(filter(None, [_problem_summary(errs), suggestion_note])),
             "",
             "",
         ]
@@ -5698,6 +5677,7 @@ def _cmd_write_locked(
     original_suggestion_data = (
         read_json(suggestion_path) if suggestion_path.is_file() else None
     )
+    pending_report_suggestions = {}
     try:
         reference_suggestions = load_reference_suggestions(
             state_path.parent,
@@ -5705,6 +5685,7 @@ def _cmd_write_locked(
             manifest,
             final_errors_data,
             review_policy=get_review_policy(state),
+            pending_report_suggestions=pending_report_suggestions,
         )
     except (CheckFormatError, OSError, ValueError) as exc:
         raise SystemExit(f"[write] {exc}") from exc
@@ -5787,6 +5768,7 @@ def _cmd_write_locked(
                 scoring_computation=computation,
                 report_contract_results=final_errors_data,
                 reference_suggestions=reference_suggestions,
+                pending_report_suggestions=pending_report_suggestions,
             )
         except ValueError as exc:
             raise SystemExit(f"[write] {exc}") from exc
