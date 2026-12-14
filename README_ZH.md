@@ -6,15 +6,15 @@
 
 [English](README.md) | 中文
 
-[自动达标流程](references/automatic_workflow.md)按独立模块的质量优先规则维护：
-保留自动修正、问题台账和独立全文终审，默认每轮完整复审、四模块分开检查、
-历史争议逐项核验，不继承集成版的成本策略或推理参数。
-[本次部分回退说明](docs/2026-10-14_独立LQE质量优先_部分回退.md)。
-安装 `requirements-dev.txt` 后运行 `python3 scripts/run_tests.py`。
+用这套技能审校游戏译文，输入可以是表格、SDLXLIFF 1.2 或 XLIFF 2.0 文件。程序先做预检，再分项审校，校验修改后生成 Excel 评分表和修订文件。受保护的内容不改动，也不计分。
 
-用于游戏本地化 LQE：先做机器预检，再由专项检查模块报告问题和安全的局部修改，最后由 Python 校验、评分并生成对应格式的交付文件。
+## 选哪种流程
 
-> PM 的手动与 Agent 操作、验收和恢复流程见[项目经理操作手册](PM_GUIDE.html)。
+- **项目经理**可以下载[图文操作手册](PM_GUIDE.html)，在浏览器里打开，按步骤操作、验收或恢复任务。
+- **只审一轮**，先看[安装与路径](#安装与路径)，再按[标准流程](#标准流程)操作。有术语表就用标准模式，没有就用无术语模式。
+- **需要多轮修订**，再启用[自动达标流程](references/automatic_workflow.md)。各模块独立检查，逐项复核历史争议，每轮完整复审，最后独立终审。默认目标为 98 分，还要单独检查 Critical 问题。任务可能在达标前停止。
+
+[评分](#评分) · [多工作表](#多工作表) · [验证](#验证) · [独立版策略变更记录](docs/2026-10-14_独立LQE质量优先_部分回退.md)
 
 ## 核心约束
 
@@ -89,16 +89,17 @@ lqe-translator/
 
 ## 安装与路径
 
-需要 Python 3.12 或更高版本。
+需要 Python 3.12 或更高版本。在仓库根目录执行以下命令，后面的流程示例沿用同一终端中的 `SCRIPTS`。
 
 ```bash
 python3 -m pip install -r requirements.txt
-SCRIPTS=~/.codex/skills/lqe-translator/scripts
+SCRIPTS="$PWD/scripts"
 ```
 
 在 skill 根目录运行回归测试：
 
 ```bash
+python3 -m pip install -r requirements-dev.txt
 python3 scripts/run_tests.py
 ```
 
@@ -468,6 +469,8 @@ python3 "$SCRIPTS/aggregate_sheets.py" \
 该聚合命令只用于表格工作簿；SDLXLIFF 目录属于一个多文件任务，不是多工作表任务。
 
 ## 验证
+
+运行 `python3 scripts/run_tests.py` 前，先安装 `requirements-dev.txt`。
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py' -v

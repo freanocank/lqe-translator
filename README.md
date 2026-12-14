@@ -6,16 +6,15 @@
 
 English | [中文](README_ZH.md)
 
-The optional [automatic acceptance workflow](references/automatic_workflow.md)
-adds versioned corrections, issue history and independent full final review at
-at least 98. Standalone jobs use strict dispute resolution, separate module
-checkers and complete intermediate re-review by default. No integration cost
-policy or model-effort override is inherited. Single-pass review is unchanged.
-Install `requirements-dev.txt` before `python3 scripts/run_tests.py`.
+Review game translations in spreadsheets, SDLXLIFF 1.2 or XLIFF 2.0. The skill runs automated checks and specialist reviews, validates proposed edits and produces an Excel scorecard and corrected files. Protected segments are excluded from scoring and editing.
 
-Agent skill for game-localization LQE: deterministic pre-checks, focused AI check modules, validated local edits, scoring, and format-specific deliverables.
+## Choose a workflow
 
-> Manual and agent operation, acceptance, and recovery are documented in the [PM guide](PM_GUIDE.html).
+- **Project managers** can start with the [PM guide](PM_GUIDE.html). Download the HTML file and open it in a browser for the illustrated instructions.
+- **One review** starts with [setup](#setup), then follows the [workflow](#workflow). Use standard mode with a glossary or the no-terminology workflow without one.
+- **Repeated review** is optional. The [automatic workflow](references/automatic_workflow.md) keeps an issue history, rechecks intermediate revisions and requires an independent final review. The default target is 98 with a separate Critical check. A run can stop below target.
+
+[Scoring](#scoring) · [Multi-sheet workbooks](#multi-sheet-workbooks) · [Verification](#verification)
 
 ## What the workflow guarantees
 
@@ -90,16 +89,17 @@ lqe-translator/
 
 ## Setup
 
-Python 3.12 or newer is required.
+Use Python 3.12 or newer. Run the following commands from the repository root and keep this shell open for the workflow examples.
 
 ```bash
 python3 -m pip install -r requirements.txt
-SCRIPTS=~/.codex/skills/lqe-translator/scripts
+SCRIPTS="$PWD/scripts"
 ```
 
 Run the regression suite from the skill root:
 
 ```bash
+python3 -m pip install -r requirements-dev.txt
 python3 scripts/run_tests.py
 ```
 
@@ -464,6 +464,8 @@ For explicit aggregation, the parent job preserves worksheet order, blank rows, 
 This aggregation command is for tabular workbooks only; an SDLXLIFF directory is one multi-file job, not a multi-sheet workbook.
 
 ## Verification
+
+Install `requirements-dev.txt` before running `python3 scripts/run_tests.py`.
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py' -v
